@@ -1,0 +1,71 @@
+// ── Color Palette ──
+$primary: #257CFF;
+$secondary: #4c8ef3;
+$primary-light: #0a2272;
+$primary-dark:  #021d6e;
+$accent:        #f86437;
+$accent-hover:  #e5521f;
+
+
+// ── Layout ──
+$sidebar-width:  100px;
+$navbar-height:  64px;
+
+// ── Typography ──
+$font:          'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P');
+
+
+// Font sizes
+$fs-xs:   11px;
+$fs-sm:   12px;
+$fs-base: 13.5px;
+$fs-md:   14px;
+$fs-lg:   16px;
+$fs-xl:   20px;
+$fs-2xl:  24px;
+
+// Font weights
+$fw-regular:  400;
+$fw-medium:   500;
+$fw-semibold: 600;
+$fw-bold:     700;
+$fw-extrabold:800;
+
+// Line heights
+$lh-tight:  1.2;
+$lh-normal: 1.5;
+$lh-loose:  1.7;
+
+// Letter spacing
+$ls-tight:  -0.02em;
+$ls-normal:  0;
+$ls-wide:    0.04em;
+$ls-wider:   0.08em;
+
+// ── Neutral ──
+$bg-page:    #f0f4f8;
+$bg-card:    #fff;
+$border:     #e8edf5;
+$border-alt: #f0f4f8;
+$text-main:  #1a1a2e;
+$text-body:  #3a4a6b;
+$text-muted: #8a9ab5;
+
+// ── Status ──
+$success: #22c55e;
+$warning: #ca8a04;
+$danger:  #dc2626;
+$purple:  #8b5cf6;
+
+$brand-primary: #011655;
+$brand-primary-hover: #041f71;
+$brand-secondary: #e09882;
+$grey-hover: #d1d3dc;
+$orange-primary: #F45A2A;
+$orange-light:#f86437;
+$kuning:#ffea00;
+$orange:#ff791a;
+$hijau:#32d632;
+$merah:#ff0000;
+

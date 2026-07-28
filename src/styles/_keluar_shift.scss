@@ -1,0 +1,133 @@
+/*    Untuk modal listing riwayat shift */
+#riwayat-shift .timeline-root {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+}
+
+#riwayat-shift .timeline-item {
+    position: relative;
+    list-style: none;
+    display: flex;
+    min-height: 70px;
+}
+
+#riwayat-shift .timeline-opposite-content {
+    margin: 0 auto 0 0;
+    line-height: 1.2;
+    font-size: 0.75rem;
+    font-family: Ubuntu, Arial;
+    font-weight: 400;
+    padding: 6px 16px;
+    text-align: right;
+    flex: 1 1 0%;
+}
+
+#riwayat-shift .timeline-separator {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 0%;
+    align-items: center;
+}
+
+#riwayat-shift .timeline-dot {
+    display: flex;
+    align-self: baseline;
+    border-style: solid;
+    border-width: 2px;
+    padding: 4px;
+    border-radius: 50%;
+    margin: 11.5px 0;
+    border-color: transparent;
+    color: rgb(255, 255, 255);
+    background-color: rgb(17, 102, 216);
+    box-shadow: none;
+}
+
+#riwayat-shift .timeline-connector {
+    width: 2px;
+    flex-grow: 1;
+    background-color: rgba(145, 158, 171, 0.24);
+}
+
+#riwayat-shift .timeline-content {
+    margin: 0;
+    line-height: 1.2;
+    font-size: 0.75rem;
+    font-family: Ubuntu, Arial;
+    font-weight: 400;
+    flex: 1 1 0%;
+    padding: 6px 16px;
+    text-align: left;
+}
+
+#riwayat-shift .timeline-details {
+    flex: 2 1 0%;
+}
+
+/*    Untuk modal listing riwayat shift pada page riwayat shift/sesi */
+#riwayat-shift-detail .timeline-root {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+}
+
+#riwayat-shift-detail .timeline-item {
+    position: relative;
+    list-style: none;
+    display: flex;
+    min-height: 70px;
+}
+
+#riwayat-shift-detail .timeline-opposite-content {
+    margin: 0 auto 0 0;
+    line-height: 1.2;
+    font-size: 0.75rem;
+    font-family: Ubuntu, Arial;
+    font-weight: 400;
+    padding: 6px 16px;
+    text-align: right;
+    flex: 1 1 0%;
+}
+
+#riwayat-shift-detail .timeline-separator {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 0%;
+    align-items: center;
+}
+
+#riwayat-shift-detail .timeline-dot {
+    display: flex;
+    align-self: baseline;
+    border-style: solid;
+    border-width: 2px;
+    padding: 4px;
+    border-radius: 50%;
+    margin: 11.5px 0;
+    border-color: transparent;
+    color: rgb(255, 255, 255);
+    background-color: rgb(17, 102, 216);
+    box-shadow: none;
+}
+
+#riwayat-shift-detail .timeline-connector {
+    width: 2px;
+    flex-grow: 1;
+    background-color: rgba(145, 158, 171, 0.24);
+}
+
+#riwayat-shift-detail .timeline-content {
+    margin: 0;
+    line-height: 1.2;
+    font-size: 0.75rem;
+    font-family: Ubuntu, Arial;
+    font-weight: 400;
+    flex: 1 1 0%;
+    padding: 6px 16px;
+    text-align: left;
+}
+
+#riwayat-shift-detail .timeline-details {
+    flex: 2 1 0%;
+}

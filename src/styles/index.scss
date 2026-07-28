@@ -1,0 +1,20 @@
+@use 'layout/theme';
+
+@use 'variables' as v;
+// @use 'mixins' as m;
+@use 'date-range-picker';
+@use 'global';
+@use 'table-responsive';
+// @use 'keluar_shift';
+@use 'animations';
+@use 'components';
+@use 'bootstrap/scss/bootstrap';
+
+
+// // ── Base ──
+// *  { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: v.$font;
+  background-color: white;
+}

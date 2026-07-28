@@ -1,0 +1,35 @@
+@use 'variables' as v;
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex row align center
+@mixin flex-row($gap: 0) {
+  display: flex;
+  align-items: center;
+  @if $gap > 0 { gap: #{$gap}px; }
+}
+
+// Card base
+@mixin card-base {
+  background: v.$bg-card;
+  border-radius: 16px;
+  border: 1px solid v.$border;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+// Smooth transition
+@mixin transition($props...) {
+  transition: $props;
+}
+
+// Fade-in animation delays
+@mixin fade-delays($count: 6) {
+  @for $i from 1 through $count {
+    &-#{$i} { animation-delay: #{$i * 0.07}s; }
+  }
+}

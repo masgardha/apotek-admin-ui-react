@@ -1,0 +1,23 @@
+
+.table>tbody tr {
+      vertical-align: middle;
+}
+
+.table-stiky {
+      min-height: 500px;
+      overflow: auto;
+      max-height: 600px;
+      overflow-y: auto;
+}
+
+.table-stiky thead th {
+      position: sticky;
+      top: 0;
+      z-index: 55;
+      background-color: white;
+}
+
+.table-title thead th {
+      background-color: #36b9cc!important;
+      color: white!important;
+}

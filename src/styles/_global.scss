@@ -1,0 +1,117 @@
+@use 'variables';
+.swal2-container {
+  z-index: 11111 !important;
+}
+
+.font-kecil {
+    font-size: 12px;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.text-color-primary {
+  color: variables.$brand-primary !important; /* Ganti warna primary */
+}
+
+
+.text-merah {
+  color: variables.$merah !important;
+}
+
+.text-hijau {
+  color: variables.$hijau !important;
+}
+
+.text-kuning {
+  color: variables.$kuning !important;
+}
+
+.text-orange {
+  color: variables.$orange !important;
+}
+
+.btn-color-primary {
+  background-color: variables.$orange-primary !important;
+  border-color: variables.$orange-primary !important;
+  color: white !important;
+}
+
+.btn-outline-color-primary {
+  background-color: white !important;
+  border-color: variables.$orange-primary !important;
+  color: variables.$brand-primary !important;
+}
+
+.btn-outline-color-primary.active {
+  background-color: variables.$orange-primary !important;
+  border-color: variables.$orange-primary !important;
+  color: white !important;
+}
+
+.btn-color-primary:hover {
+  background-color: variables.$orange-light!important; /* Warna hover */
+  border-color: variables.$orange-light !important;
+  color: white;
+}
+
+.btn-color-secondary {
+  background-color: variables.$brand-primary !important;
+  border-color: variables.$brand-primary !important;
+  color: white !important;
+}
+
+.btn-color-secondary:hover {
+  background-color: variables.$brand-primary-hover!important; /* Warna hover */
+  border-color: variables.$brand-primary-hover !important;
+  color: white;
+}
+
+.bg-color-primary {
+  background-color: variables.$brand-primary!important;
+}
+
+.form-control {
+  font-size: 14px !important;
+}
+
+
+.jarak-flex {
+    flex: 10 1 0%;
+}
+
+.btn-sm {
+    padding: .25rem .5rem !important;
+    font-size: .875rem !important;
+    line-height: 1.5 !important;
+}
+
+.modal-header {
+  justify-content: space-between;
+}
+
+.btn-circle.dropdown-toggle::after {
+  display: none !important;
+}
+
+
+@media (max-width: 767.98px) {
+  .sidebar-backdrop {
+    z-index: 1020;
+  }
+}
+
+.navigator.active {
+  background-color: variables.$primary!important; /* Warna hover */
+  color: white!important;
+}
+
+
+.navigator {
+  color: variables.$brand-primary-hover;
+}
+
+#bg-info {
+  background-color: #36b9cc !important;
+}

@@ -1,0 +1,201 @@
+@use 'variable' as v;
+@use 'mixins' as m;
+
+.top-navbar {
+  height: v.$navbar-height;
+  background: v.$primary;
+  border-bottom: 1px solid rgba(#fff, 0.08);
+  @include m.flex-row(14);
+  padding: 0 20px;
+  position: fixed;
+  top: 0; right: 0;
+  left: v.$sidebar-width;
+  z-index: 1030;
+  @include m.transition(left 0.3s ease);
+  box-shadow: 0 2px 16px rgba(v.$primary, 0.25);
+
+  // Saat sidebar di-hide
+  &.sidebar-hidden {
+    left: 0;
+  }
+}
+
+.navbar-toggle-btn {
+  background: rgba(#fff, 0.08);
+  border: 1px solid rgba(#fff, 0.12);
+  color: rgba(#fff, 0.85);
+  font-size: 19px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 9px;
+  @include m.transition(all 0.2s);
+  @include m.flex-center;
+  flex-shrink: 0;
+
+  &:hover { background: rgba(#fff, 0.15); color: #fff; }
+}
+
+.navbar-search {
+  flex: 1;
+  max-width: 340px;
+
+  .form-control {
+    border: 1.5px solid rgba(#fff, 0.15);
+    border-radius: 10px;
+    padding: 8px 16px 8px 40px;
+    font-size: 13.5px;
+    background: rgba(#fff, 0.08);
+    color: #fff;
+    @include m.transition(all 0.2s);
+
+    &::placeholder { color: rgba(#fff, 0.4); }
+
+    &:focus {
+      border-color: rgba(#fff, 0.35);
+      background: rgba(#fff, 0.12);
+      box-shadow: 0 0 0 3px rgba(#fff, 0.08);
+      color: #fff;
+      outline: none;
+    }
+  }
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(#fff, 0.4);
+  font-size: 15px;
+}
+
+.navbar-date {
+  font-size: 12.5px;
+  color: rgba(#fff, 0.5);
+  white-space: nowrap;
+}
+
+.navbar-actions {
+  @include m.flex-row(8);
+  margin-left: auto;
+}
+
+.navbar-icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(#fff, 0.12);
+  background: rgba(#fff, 0.07);
+  @include m.flex-center;
+  color: rgba(#fff, 0.75);
+  font-size: 17px;
+  cursor: pointer;
+  @include m.transition(all 0.2s);
+  position: relative;
+
+  &:hover {
+    background: rgba(#fff, 0.15);
+    color: #fff;
+    border-color: rgba(#fff, 0.25);
+  }
+}
+
+.badge-dot {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 8px; height: 8px;
+  background: v.$primary;
+  border-radius: 50%;
+  border: 2px solid v.$primary;
+}
+
+.navbar-avatar {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: white;
+  @include m.flex-center;
+  color: v.$primary;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(v.$primary, 0.4);
+}
+
+// ── User Dropdown ──
+.user-dropdown { position: relative; }
+
+.user-dropdown-trigger {
+  @include m.flex-row(10);
+  background: rgba(#fff, 0.08);
+  border: 1px solid rgba(#fff, 0.12);
+  border-radius: 11px;
+  padding: 5px 12px 5px 6px;
+  cursor: pointer;
+  @include m.transition(all 0.2s);
+  color: #fff;
+
+  &:hover {
+    background: rgba(#fff, 0.14);
+    border-color: rgba(#fff, 0.22);
+  }
+}
+
+.user-greeting { font-size: 13px; font-weight: 600; color: #fff; line-height: 1.2; }
+.user-role     { font-size: 10.5px; color: rgba(#fff, 0.45); line-height: 1.2; }
+
+.chevron-icon {
+  font-size: 11px;
+  color: rgba(#fff, 0.5);
+  @include m.transition(transform 0.25s ease);
+  margin-left: 2px;
+
+  &.rotated { transform: rotate(180deg); }
+}
+
+.dropdown-menu-custom {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  background: v.$bg-card;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(v.$primary, 0.18);
+  border: 1px solid v.$border;
+  overflow: hidden;
+  z-index: 2000;
+  animation: fadeInUp 0.18s ease both;
+}
+
+.dropdown-header {
+  @include m.flex-row(10);
+  padding: 14px 16px;
+  background: #f8fafc;
+
+  p    { font-size: 13.5px; font-weight: 700; color: v.$primary; margin: 0; }
+  span { font-size: 11.5px; color: v.$text-muted; }
+}
+
+.dropdown-divider-custom { height: 1px; background: v.$border; }
+
+.dropdown-item-custom {
+  @include m.flex-row(10);
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  color: v.$text-body;
+  background: none;
+  border: none;
+  cursor: pointer;
+  @include m.transition(background 0.15s);
+  text-align: left;
+  font-family: v.$font;
+
+  i { font-size: 15px; width: 18px; color: v.$text-muted; }
+
+  &:hover { background: v.$bg-page; color: v.$primary; i { color: v.$primary; } }
+
+  &.logout {
+    color: v.$danger;
+    i { color: v.$danger; }
+    &:hover { background: #fee2e2; }
+  }
+}

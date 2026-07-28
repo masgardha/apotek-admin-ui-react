@@ -1,0 +1,275 @@
+@use 'variables' as v;
+
+// ── Base ──
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: v.$font;
+  font-size: v.$fs-base;
+  font-weight: v.$fw-regular;
+  line-height: v.$lh-normal;
+  color: v.$text-main;
+  letter-spacing: -0.01em;
+}
+
+// ── Headings ──
+h1, h2, h3, h4, h5, h6 {
+  font-family: v.$font;
+  font-weight: v.$fw-bold;
+  line-height: v.$lh-tight;
+  letter-spacing: v.$ls-tight;
+  color: v.$primary;
+  margin: 0;
+}
+
+h1 { font-size: 32px; font-weight: v.$fw-extrabold; }
+h2 { font-size: 26px; }
+h3 { font-size: 22px; }
+h4 { font-size: 20px; }
+h5 { font-size: 17px; }
+h6 { font-size: 15px; }
+
+p {
+  margin: 0;
+  line-height: v.$lh-loose;
+  color: v.$text-body;
+}
+
+// ── Page header ──
+.page-header {
+  margin-bottom: 28px;
+
+  h4 {
+    font-size: 20px;
+    font-weight: v.$fw-bold;
+    color: v.$primary;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: v.$fs-sm;
+    color: v.$text-muted;
+    margin-top: 4px;
+    font-weight: v.$fw-regular;
+    letter-spacing: 0;
+  }
+}
+
+// ── Labels & captions ──
+.label-xs {
+  font-size: v.$fs-xs;
+  font-weight: v.$fw-semibold;
+  letter-spacing: v.$ls-wider;
+  text-transform: uppercase;
+  color: v.$text-muted;
+}
+
+.text-caption {
+  font-size: v.$fs-xs;
+  color: v.$text-muted;
+  line-height: v.$lh-normal;
+}
+
+// ── Table typography ──
+.table {
+  font-size: v.$fs-base;
+  color: v.$text-body;
+
+  thead th {
+    font-size: v.$fs-xs;
+    font-weight: v.$fw-semibold;
+    letter-spacing: v.$ls-wider;
+    text-transform: uppercase;
+    color: v.$text-muted;
+    border-bottom: 1.5px solid v.$border;
+    padding: 11px 14px;
+    white-space: nowrap;
+    background: #fafbfd;
+  }
+
+  tbody td {
+    font-size: v.$fs-base;
+    padding: 13px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid v.$border-alt;
+    color: v.$text-body;
+    line-height: v.$lh-tight;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover td { background: #fafbfd; }
+}
+
+// ── Form labels ──
+label {
+  font-size: v.$fs-xs;
+  font-weight: v.$fw-semibold;
+  letter-spacing: v.$ls-wide;
+  text-transform: uppercase;
+  color: v.$text-body;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  font-size: v.$fs-base;
+  font-family: v.$font;
+  color: v.$text-main;
+  border: 1.5px solid v.$border;
+  border-radius: 9px;
+  padding: 8px 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+
+  &::placeholder {
+    color: v.$text-muted;
+    font-weight: v.$fw-regular;
+  }
+
+  &:focus {
+    border-color: v.$primary;
+    box-shadow: 0 0 0 3px rgba(v.$primary, 0.08);
+    outline: none;
+    color: v.$text-main;
+  }
+}
+
+// ── Modal typography ──
+.modal-title-text {
+  font-size: 15px;
+  font-weight: v.$fw-bold;
+  color: v.$primary;
+  letter-spacing: v.$ls-tight;
+}
+
+.modal-field-label {
+  font-size: v.$fs-xs;
+  font-weight: v.$fw-semibold;
+  letter-spacing: v.$ls-wider;
+  text-transform: uppercase;
+  color: v.$text-muted;
+  margin-bottom: 4px;
+}
+
+.modal-field-value {
+  font-size: v.$fs-md;
+  font-weight: v.$fw-semibold;
+  color: v.$text-main;
+  line-height: v.$lh-tight;
+}
+
+// ── Badge / pill ──
+.badge-pill {
+  font-size: v.$fs-xs;
+  font-weight: v.$fw-semibold;
+  letter-spacing: 0.01em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+// ── Stat card ──
+.stat-card {
+  .card-label {
+    font-size: v.$fs-xs;
+    font-weight: v.$fw-semibold;
+    letter-spacing: v.$ls-wider;
+    text-transform: uppercase;
+    color: v.$text-muted;
+    margin-bottom: 8px;
+  }
+
+  .card-value {
+    font-size: 26px;
+    font-weight: v.$fw-extrabold;
+    color: v.$primary;
+    letter-spacing: v.$ls-tight;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .card-trend {
+    font-size: v.$fs-xs;
+    font-weight: v.$fw-semibold;
+    letter-spacing: 0.01em;
+  }
+}
+
+// ── Chart card ──
+.chart-card {
+  .chart-title {
+    font-size: 14px;
+    font-weight: v.$fw-bold;
+    color: v.$primary;
+    letter-spacing: v.$ls-tight;
+    margin: 0;
+  }
+
+  .chart-subtitle {
+    font-size: v.$fs-xs;
+    color: v.$text-muted;
+    font-weight: v.$fw-medium;
+    margin: 3px 0 0;
+    letter-spacing: 0.01em;
+  }
+}
+
+// ── Sidebar typography ──
+.nav-item-label {
+  font-size: 10px;
+  font-weight: v.$fw-semibold;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+// ── Navbar typography ──
+.user-greeting {
+  font-size: 13px;
+  font-weight: v.$fw-semibold;
+  letter-spacing: v.$ls-tight;
+}
+
+.user-role {
+  font-size: 10.5px;
+  font-weight: v.$fw-medium;
+  letter-spacing: 0.01em;
+}
+
+.navbar-date {
+  font-size: 12px;
+  font-weight: v.$fw-medium;
+  letter-spacing: 0.01em;
+}
+
+// ── Dropdown ──
+.dropdown-item-custom {
+  font-size: 13.5px;
+  font-weight: v.$fw-medium;
+  letter-spacing: -0.01em;
+}
+
+.dropdown-header p {
+  font-size: 13.5px;
+  font-weight: v.$fw-bold;
+  letter-spacing: v.$ls-tight;
+}
+
+.dropdown-header span {
+  font-size: v.$fs-xs;
+  font-weight: v.$fw-regular;
+  color: v.$text-muted;
+}
+
+// ── Button ──
+.btn-accent {
+  font-size: 13px;
+  font-weight: v.$fw-semibold;
+  letter-spacing: 0.01em;
+}

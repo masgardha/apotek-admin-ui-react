@@ -1,0 +1,190 @@
+
+@use 'variable' as v;
+@use 'mixins' as m;
+
+.sidebar {
+  width: v.$sidebar-width;
+  background: v.$primary;
+  height: 100vh;          // fixed height, bukan min-height
+  //background: linear-gradient(180deg, v.$primary 0%, v.$primary-dark 100%);
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include m.transition(transform 0.3s ease);
+  //box-shadow: 4px 0 20px rgba(v.$primary, 0.3);
+
+  &.hidden { transform: translateX(-100%); }
+
+  // ── Brand ──
+  &-brand {
+    width: 100%;
+    height: v.$navbar-height;
+    @include m.flex-center;
+    border-bottom: 1px solid rgba(#fff, 0.08);
+    flex-shrink: 0;
+  }
+
+  // ── Nav ──
+  &-nav {
+    flex: 1;
+    width: 100%;
+    min-height: 0;          // penting: izinkan flex child menyusut & scroll
+    padding: 14px 0;
+    overflow-y: auto;
+    overflow-x: hidden;     // ganti visible → hidden agar scroll bekerja
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    &::-webkit-scrollbar { width: 3px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: rgba(#fff, 0.15); border-radius: 4px; }
+  }
+
+  &-group {
+    width: 100%;
+    padding: 0 8px;
+    @include m.flex-center;
+    position: relative;
+    flex-shrink: 0;         // jangan biarkan item menyusut
+  }
+
+  // ── Footer ──
+  &-footer {
+    padding: 14px 0;
+    border-top: 1px solid rgba(#fff, 0.08);
+    width: 100%;
+    @include m.flex-center;
+    flex-shrink: 0;
+
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: v.$primary;
+      @include m.flex-center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(v.$primary, 0.35);
+    }
+  }
+
+  // ── Overlay — mobile only ──
+  &-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1039;
+    backdrop-filter: blur(2px);
+
+    // Hanya aktif di mobile
+    @media (max-width: 768px) {
+      &.mobile-show { display: block; }
+    }
+  }
+}
+
+// ── Brand icon ──
+.brand-icon {
+  width: 40px; height: 40px;
+  background: v.$primary;
+  border-radius: 12px;
+  @include m.flex-center;
+  font-size: 20px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(v.$primary, 0.4);
+}
+.sidebar-nav {
+  scrollbar-width:none;
+}
+
+// ── Nav item ──
+.sidebar-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 90px;
+  padding: 12px 6px;
+  border: none;
+  background: none;
+  border-radius: 14px;
+  cursor: pointer;
+  @include m.transition(background 0.2s);
+  color: rgba(#fff, 0.5);
+
+  &:hover {
+    background: rgba(#fff, 0.08);
+    color: rgba(#fff, 0.9);
+  }
+
+  &.active,
+  &.flyout-open {
+    background: rgba(v.$primary, 0.2);
+    color: #fff;
+
+    .nav-item-icon { color: white; }
+  }
+}
+
+.nav-item-icon {
+  font-size: 22px;
+  line-height: 1;
+  @include m.flex-center;
+}
+
+.nav-item-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  white-space: wrap;
+}
+
+// ── Flyout panel ──
+.flyout-panel {
+  position: fixed;
+  left: 110px;
+  min-width: 180px;
+  background: v.$bg-card;
+  border-radius: 12px;
+  box-shadow: 6px 8px 32px rgba(v.$primary, 0.18);
+  border: 1px solid v.$border;
+  padding: 6px 0;
+  z-index: 1050;
+  animation: flyoutIn 0.18s ease both;
+  transform-origin: left center;
+}
+
+.flyout-item {
+  display: block;
+  width: 100%;
+  padding: 9px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: v.$text-body;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: v.$font;
+  @include m.transition(background 0.15s, color 0.15s);
+  text-align: left;
+
+  &:hover {
+    background: v.$bg-page;
+    color: v.$primary;
+  }
+
+  &.active {
+    background: rgba(v.$primary, 0.08);
+    color: v.$primary;
+    font-weight: 600;
+  }
+}

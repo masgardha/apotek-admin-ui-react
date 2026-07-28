@@ -1,0 +1,20 @@
+.custom-datepicker-menu {
+  z-index: 111;
+  .rs-picker-input-group {
+    height: 30px;
+  }
+}
+
+.rs-picker-input-group {}
+
+.rs-btn-close {
+  display: none;
+}
+
+.rs-input-group-addon {
+  display: none;
+}
+
+.rs-picker-popup.rs-picker-popup-daterange {
+  z-index: 111111;
+}

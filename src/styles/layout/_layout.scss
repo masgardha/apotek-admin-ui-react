@@ -1,0 +1,69 @@
+@use 'variable' as v;
+
+// ── Main wrapper — ikut sidebar ──
+.main-wrapper {
+  margin-left: v.$sidebar-width;
+  padding-top: v.$navbar-height;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+
+  // Saat sidebar di-hide
+  &.sidebar-hidden {
+    margin-left: 0;
+  }
+}
+
+
+// ── Page Header ──
+.page-header {
+  margin-bottom: 24px;
+
+  h4 { font-size: 22px; font-weight: 700; color: v.$primary; margin: 0; }
+  p  { color: v.$text-muted; font-size: 13.5px; margin: 4px 0 0; }
+}
+
+// ── Accent Button ──
+.btn-accent {
+  background: v.$accent;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(v.$accent, 0.35);
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background: v.$accent-hover;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(v.$accent, 0.45);
+    color: #fff;
+  }
+}
+
+// ── Responsive ──
+
+@media (max-width: 768px) {
+  // Mobile: sidebar selalu hidden kecuali tidak ada class .hidden
+  .sidebar {
+    transform: translateX(-100%);
+    &:not(.hidden) { transform: translateX(0); }
+  }
+
+  // Mobile: navbar dan wrapper selalu full width
+  .top-navbar,
+  .top-navbar.sidebar-hidden { left: 0; }
+
+  .main-wrapper,
+  .main-wrapper.sidebar-hidden { margin-left: 0; }
+}
+
+@media (max-width: 575.98px) {
+  .page-content { padding: 20px 16px; }
+  .navbar-search { display: none; }
+}
